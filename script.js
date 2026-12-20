@@ -24,6 +24,7 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add("in");
+    setTimeout(() => e.target.classList.add("settled"), 1000);
     e.target.querySelectorAll("[data-count]").forEach(count);
     io.unobserve(e.target);
   });
@@ -47,9 +48,10 @@ const nav = document.getElementById("nav"), toggle = document.getElementById("me
 toggle.addEventListener("click", () => {
   const open = nav.classList.toggle("active");
   toggle.setAttribute("aria-expanded", open);
+  toggle.classList.toggle("open", open);
 });
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-  nav.classList.remove("active"); toggle.setAttribute("aria-expanded", false);
+  nav.classList.remove("active"); toggle.classList.remove("open"); toggle.setAttribute("aria-expanded", false);
 }));
 
 // Scroll progress, back-to-top, active nav link
@@ -96,4 +98,35 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeLb();
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
+});
+
+// Page loader
+(function () {
+  const l = document.getElementById("loader");
+  const hide = () => setTimeout(() => l.classList.add("done"), 350);
+  document.readyState === "complete" ? hide() : addEventListener("load", hide);
+  setTimeout(() => l.classList.add("done"), 3000);
+})();
+
+// Card tilt (desktop mouse only) and button ripple
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".service-card,.stack-card,.mini,.feature").forEach((c) => {
+    const max = c.classList.contains("feature") ? 1.5 : 6;
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transform = "perspective(900px) rotateX(" + (-y * max) + "deg) rotateY(" + (x * max) + "deg) translateY(-6px)";
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+}
+document.querySelectorAll(".primary-btn,.secondary-btn,.project-btn,.nav-btn,.contact-form button").forEach((b) => {
+  b.addEventListener("click", (e) => {
+    if (calm) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement("span");
+    s.className = "ripple";
+    s.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+    b.appendChild(s); setTimeout(() => s.remove(), 600);
+  });
 });
