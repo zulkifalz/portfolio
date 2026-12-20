@@ -6,7 +6,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // Typed roles in hero
 (function () {
   const el = document.getElementById("typed");
-  const words = ["full-stack web platforms.", "secure student portals.", "audit management systems.", "software that solves real problems."];
+  const words = ["Full-Stack Developer", "MERN Developer", "Founder of Devloria"];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = words[0]; return; }
   let w = 0, c = 0, del = false;
   (function tick() {
@@ -99,6 +99,9 @@ addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
 });
+
+// Hide footer social icons whose link is empty
+document.querySelectorAll(".soc").forEach((a) => { if (!a.getAttribute("href")) a.remove(); });
 
 // Page loader
 (function () {
