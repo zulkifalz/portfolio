@@ -122,7 +122,8 @@ nav a:hover,nav a.active{color:var(--acc)}
 .mini .project-btn{margin-top:auto}
 
 /* Services */
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.services-grid.two{grid-template-columns:repeat(2,1fr)}
 .service-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.3s}
 .service-card:hover{border-color:var(--acc);transform:translateY(-6px);box-shadow:0 16px 36px rgba(0,0,0,.3)}
 .ico{width:52px;height:52px;display:grid;place-items:center;font-size:24px;border-radius:14px;background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(99,102,241,.2));margin-bottom:18px;transition:.4s}
@@ -197,6 +198,14 @@ textarea{min-height:150px;resize:vertical}
   .feature{padding:18px}.c1,.c2{display:none}
 }
 
+
+/* ---- Services details ---- */
+.sub-title{font-size:22px;margin:10px 0 22px}
+.services-grid+.sub-title{margin-top:50px}
+.service-card ul{list-style:none;margin-top:14px;display:grid;gap:6px}
+.service-card li{position:relative;padding-left:22px;font-size:14px;color:#cbd5e1}
+.service-card li::before{content:"\2713";position:absolute;left:0;color:var(--acc);font-weight:700}
+.quote-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
 
 /* ---- Menu icon (3 lines to X) ---- */
 .menu-toggle span{display:block;width:22px;height:2px;background:var(--acc);border-radius:2px;transition:.3s}
